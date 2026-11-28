@@ -49,6 +49,6 @@ if (Test-Path -LiteralPath $backup) { Write-Host "Originals backed up to: $backu
 Write-Host "[OK] Done. In Unity (2022.3):" -ForegroundColor Green
 Write-Host "  1. Open the project, then Assets/Scenes/BlazePose.unity"
 Write-Host "  2. Press Play"
-Write-Host "  3. Select the MultiPlayer object in the Hierarchy and click 'Spawn & Play All' in the Inspector"
-Write-Host "     (if the scene has no MultiPlayer object: add an empty GameObject, add MultiVersionPlayer,"
+Write-Host "  3. Select the Multiplayer object in the Hierarchy and click 'Spawn & Play All' in the Inspector"
+Write-Host "     (if the scene has no Multiplayer object: add an empty GameObject, add MultiVersionPlayer,"
 Write-Host "      and drag the scene's BlazeDataExtraction into 'Template Controller')"

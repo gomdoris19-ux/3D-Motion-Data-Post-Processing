@@ -12,7 +12,7 @@
 | 하고 싶은 것 | 방법 (Windows) | 필요한 것 | 걸리는 시간 |
 |---|---|---|---|
 | 결과만 바로 보기 | `web_viewer/MotionCompare_viewer.html` 더블클릭 | 브라우저 | 바로 |
-| 결과를 다시 만들고 제출본과 같은지 확인 | `1_setup.bat`(처음 한 번) → `2_reproduce.bat` | conda (Miniconda 또는 Anaconda) | 설치 몇 분, 실행 약 30초 |
+| 결과를 다시 만들고 제출본과 같은지 확인 | `1_setup.bat`(처음 한 번) → `2_reproduce.bat` | conda (Miniconda 또는 Anaconda) | 설치 약 6분(인터넷 속도에 따라 다름), 실행 약 30초 |
 | viser 비교 뷰어로 보기 | `3_viewer.bat` (다른 영상은 `3_viewer.bat test`) | 위와 같음 | 바로 |
 | Unity에서 캐릭터 5명으로 보기 | `4_unity_setup.bat` → Unity에서 씬을 열고 Play → **Spawn & Play All** | 수업 Unity 프로젝트, Unity 2022.3 | 1–2분 |
 
@@ -42,11 +42,11 @@ python scripts/run_all.py                 # 재현 + 제출본 비교 (약 30초
 python scripts/verify_reproduction.py     # 비교만 다시
 ```
 
-conda 없이 pip으로 할 때 (Python 3.10):
+conda 없이 pip으로 할 때 (Python 3.10 필요. python.org에서 3.10을 설치하면 `py -3.10`으로 쓸 수 있다. 고정한 mediapipe 0.10.21과 numpy 1.26.4는 Python 3.13 이상용 설치 파일이 없다. 설치 약 5분):
 
 ```
 py -3.10 -m venv .venv
-.venv\Scriptsctivate
+.venv\Scripts\activate
 pip install -r requirements.txt
 python scripts/run_all.py
 ```
@@ -71,7 +71,7 @@ python scripts/run_all.py
    - `unity/Assets/...`의 바뀐 파일(스크립트 3개, 씬)을 프로젝트에 복사한다. 원래 파일은 `UnityProject/_backup_before_assignment3/`에 백업된다.
    - CSV 5개(raw / 제공 방법 / E4 / E9 / 최종)를 `UnityProject/MotionCSV/`에 복사한다. `MultiVersionPlayer`가 이 폴더를 자동으로 찾으므로 폴더 배치는 상관없다.
 2. Unity 2022.3에서 프로젝트를 열고 `Assets/Scenes/BlazePose.unity`를 연다.
-3. Play를 누르고, Hierarchy의 `MultiPlayer` 오브젝트를 골라 Inspector의 **Spawn & Play All**을 누른다.
+3. Play를 누르고, Hierarchy의 `Multiplayer` 오브젝트를 골라 Inspector의 **Spawn & Play All**을 누른다.
    - 재생·정지, 프레임 이동(152 최고점, 217 최저점), 손 방향·손 IK 옵션이 Inspector에 있다. 자세한 설명은 `unity/README_MultiVersionPlayer.md`.
    - 재생 장면 녹화본(`2_Unity_5버전_재생_녹화.mp4`)은 보고서와 함께 따로 제출했다.
 
@@ -80,12 +80,12 @@ Unity에서는 **떨림 차이가 거의 안 보인다.** 수업 CSV 로더가 �
 ### 처음부터 다시 하기 (영상 다운로드·추출, 실험 전부)
 
 ```
-python scripts/run_all.py --extract                 # 영상 다운로드 + BlazePose 추출부터 (인터넷 필요)
+python scripts/run_all.py --extract                 # 영상 다운로드 + BlazePose 추출부터 (인터넷 필요, 약 3분)
 python scripts/run_all.py --extract --experiments   # E0–E9 실험을 모두 다시 실행 (오래 걸림, 실험 그림·표를 다시 만듦)
 ```
 
 - 영상은 저작권과 용량 때문에 넣지 않았다. YouTube 쪽 변경으로 다운로드가 막히면 위 링크에서 받은 영상을 `data/raw_videos/How_to_Do_Squat_Jumps_(Full_Depth).mp4`로 두고 `python scripts/p1_create_raw_keypoints.py`를 실행하면 된다.
-- 추출(MediaPipe)은 실행 환경에 따라 값이 아주 조금 달라질 수 있다. 그래서 제출 결과를 만든 키포인트(`data/raw_keypoints/`)를 함께 넣어 두었고, `2_reproduce.bat`은 이 키포인트에서 시작한다.
+- 추출(MediaPipe)은 실행 환경에 따라 값이 아주 조금 달라질 수 있다. 그래서 제출 결과를 만든 키포인트(`data/raw_keypoints/`)를 함께 넣어 두었고, `2_reproduce.bat`은 이 키포인트에서 시작한다. 이 저장소를 만든 PC에서는 다시 추출해도 제출본과 같았지만, 다른 PC에서 추출부터 하면 마지막 재현 확인이 "다릅니다"로 나올 수 있다(차이는 아주 작음).
 
 ## 최종 파이프라인
 
