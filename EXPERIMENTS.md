@@ -2,7 +2,7 @@
 
 실험 기록. 각 항목은 [목적 / 방법 / 결과 수치 / 해석 / 다음 가설] 순서.
 그림: `data/output/figures/`, 수치 표: `data/output/tables/`.
-제출 zip에는 최종 그림·표만 넣었다. 실험 스크립트는 `experiments/`에 있고, 실험 그림·표는 `python scripts/run_all.py --extract --experiments`로 다시 만들 수 있다.
+이 저장소에는 최종 그림·표만 넣었다. 실험 스크립트는 `experiments/`에 있고, 실험 그림·표는 `python scripts/run_all.py --extract --experiments`로 다시 만들 수 있다.
 
 ---
 

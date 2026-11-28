@@ -233,7 +233,7 @@ ok = False
 if os.path.exists(VIDEO):
     cap = cv2.VideoCapture(VIDEO); cap.set(cv2.CAP_PROP_POS_FRAMES, F_APEX); ok, frame = cap.read(); cap.release()
 fig, ax = plt.subplots(1, 3, figsize=(20, 10), gridspec_kw={"width_ratios": [1, 1, 1]})
-# 영상이 없으면(제출 zip에는 mp4 없음) 2D 골격만 어두운 배경에 그린다
+# 영상이 없으면(저장소에는 mp4 없음) 2D 골격만 어두운 배경에 그린다
 ax[0].imshow(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB) if ok else np.full((1920, 1080, 3), 40, np.uint8))
 p2 = IMG[F_APEX]
 for a, b in POSE_CONNECTIONS:

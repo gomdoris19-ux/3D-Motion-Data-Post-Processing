@@ -5,6 +5,7 @@
 
 - 영상: <https://youtube.com/shorts/uLu-_zD6gD0> (점프 스쿼트 11.4초, 342프레임, 29.97 fps, 1080×1920)
 - 최종 결과: `data/processed/How_to_Do_Squat_Jumps_(Full_Depth)_refined_final.npy` / `.csv`
+- 과제 제출물: 보고서(pptx), `1_비교뷰어_더블클릭.html`(설치 없이 여는 뷰어), `2_Unity_5버전_재생_녹화.mp4`(Unity 재생 녹화). 코드는 이 저장소에 있다.
 
 ## 실행 방법 한눈에 보기
 
@@ -19,7 +20,7 @@
 
 ### 1. 설치 없이 보기
 
-- `web_viewer/MotionCompare_viewer.html`: 데이터가 파일 안에 들어 있어서 Python이나 인터넷 없이 브라우저로 열린다.
+- `web_viewer/MotionCompare_viewer.html`: 데이터가 파일 안에 들어 있어서 Python이나 인터넷 없이 브라우저로 열린다. 보고서와 함께 낸 `1_비교뷰어_더블클릭.html`과 같은 파일이다.
   - raw / 제공 방법 / E4 / E9 / 최종을 같은 프레임에 나란히 재생한다.
   - 정면·옆·위 시점, 회차별 점프 최고점·스쿼트 최저점 바로가기, 일반화 테스트(E10) 영상 선택이 있다.
   - 왼팔은 청록, 오른팔은 자홍이다(손을 모을 때 팔이 X자로 꼬이는지 보는 용도).
@@ -72,7 +73,7 @@ python scripts/run_all.py
 2. Unity 2022.3에서 프로젝트를 열고 `Assets/Scenes/BlazePose.unity`를 연다.
 3. Play를 누르고, Hierarchy의 `MultiPlayer` 오브젝트를 골라 Inspector의 **Spawn & Play All**을 누른다.
    - 재생·정지, 프레임 이동(152 최고점, 217 최저점), 손 방향·손 IK 옵션이 Inspector에 있다. 자세한 설명은 `unity/README_MultiVersionPlayer.md`.
-   - 재생 장면 녹화본은 제출 zip의 `바로실행/2_Unity_5버전_재생_녹화.mp4`에 있다.
+   - 재생 장면 녹화본(`2_Unity_5버전_재생_녹화.mp4`)은 보고서와 함께 따로 제출했다.
 
 Unity에서는 **떨림 차이가 거의 안 보인다.** 수업 CSV 로더가 불러올 때 모든 버전에 ±2프레임 이동평균을 걸기 때문이다(최종 0.50배가 Unity에서는 0.96배). 떨림은 viser 뷰어나 수치로 비교한다.
 

@@ -127,7 +127,7 @@ for i, (name, _, color) in enumerate(VERSIONS):
 
 # original video frames (downscaled) shown in the side panel
 frames = []
-if VIDEO and os.path.exists(VIDEO):   # 영상이 없으면(제출 zip) 영상 패널 없이 골격만 재생
+if VIDEO and os.path.exists(VIDEO):   # 영상이 없으면(저장소에는 mp4 없음) 영상 패널 없이 골격만 재생
     cap = cv2.VideoCapture(VIDEO)
     while True:
         ok, fr = cap.read()
