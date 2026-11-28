@@ -1,0 +1,21 @@
+{
+  "VALID": true,
+  "sign_same": true,
+  "phi_bg": -0.8363753254224154,
+  "phi_compared": -0.8363753254224154,
+  "E5_roll": 7.27,
+  "R1": false,
+  "R2": false,
+  "R2_detail": {
+    "ground pelvis RMSE": false,
+    "|squat depth error|": false,
+    "|apex rise error|": false,
+    "airborne foot RMSE": true
+  },
+  "FINAL": "E4",
+  "H20": "undetermined",
+  "repro_check": {
+    "hip max |Δ| vs E1 labels (m)": 2.220446049250313e-16,
+    "clearance max |Δ| vs E1 labels (m)": 9.93129189996722e-17
+  }
+}

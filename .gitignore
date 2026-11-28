@@ -1,0 +1,15 @@
+# 원본 영상 (다운로드: python scripts/run_all.py --extract)
+data/raw_videos/*
+!data/raw_videos/.gitkeep
+*.mp4
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

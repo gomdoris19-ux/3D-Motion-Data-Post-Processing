@@ -1,0 +1,45 @@
+{
+  "fps": 29.97002997002997,
+  "scale": "hip_width",
+  "m_per_unit": 0.16965788170163187,
+  "scale_change_f0_to_last_%": -2.9224772303254376,
+  "air_threshold_unit": 0.19442603926480684,
+  "air_threshold_cm": 3.2985909969305434,
+  "stand_hip_unit": 4.623163118609706,
+  "hip_active_threshold_unit": 0.6597140487318737,
+  "n_reps": 4,
+  "states": {
+    "prep": 41,
+    "ground": 233,
+    "airborne": 65,
+    "end": 3
+  },
+  "airtime_s": "0.542 ± 0.017",
+  "hip_rise_takeoff_to_apex_m": "0.245 ± 0.034",
+  "physics_h_from_airtime_m": "0.361 ± 0.023",
+  "H1": {
+    "2D_hip_rise_m": "0.466 ± 0.028",
+    "raw_pelvis_rise_m": "0.000 ± 0.000",
+    "target_pelvis_rise_m": "0.026 ± 0.009",
+    "2D_max_foot_clearance_m": "0.397 ± 0.031",
+    "target_max_lowest_foot_y_m": "0.000 ± 0.000",
+    "raw_lowest_foot_rel_to_pelvis_change_m": "-0.025 ± 0.009",
+    "target_airborne_frames_with_lowest_foot_at_0": 1.0,
+    "raw_pelvis_y_abs_max_all_frames_m": 0.002688062668312341
+  },
+  "H2": {
+    "n_switches_total": 0,
+    "left_ref_ratio": 1.0,
+    "switches_per_rep": "0.000 ± 0.000",
+    "quiet_R_minus_L_toe_gap_cm": 6.036126613616943
+  },
+  "H1_rmse_vs_2d": {
+    "raw/on ground (not airborne)": 0.2128,
+    "raw/airborne": 0.383,
+    "target/on ground (not airborne)": 0.0216,
+    "target/airborne": 0.3475
+  },
+  "H3_heel_clamped_ratio_per_rep": "0.000 ± 0.000",
+  "H4_ratio_3D_per_rep": "1.232 ± 0.034",
+  "H4_ratio_head_y_per_rep": "4.073 ± 0.948"
+}

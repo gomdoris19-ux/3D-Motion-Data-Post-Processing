@@ -1,0 +1,25 @@
+name: ai_ml_final
+# 제출 결과를 만든 환경과 같은 버전으로 고정했다 (Windows 10, 2026-11).
+# tensorflow는 이 과제 코드에서 쓰지 않아 뺐다 (수업 기본 환경에는 있었음).
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.26.4
+  - scipy=1.15.2
+  - pandas=2.3.3
+  - matplotlib=3.10.*
+  - pillow
+  - pyyaml
+  - ffmpeg
+  - pip:
+      - mediapipe==0.10.21
+      - opencv-python==4.11.0.86
+      - protobuf==4.25.3
+      # 10.2.1에서는 YouTube BotDetection 오류로 다운로드가 실패해 11.3.0으로 올림 (E0)
+      - pytubefix==11.3.0
+      - tqdm==4.67.1
+      - imageio==2.38.0
+      - imageio-ffmpeg==0.8.1
+      - viser==1.1.1

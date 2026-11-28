@@ -1,0 +1,18 @@
+# conda 없이 pip으로 설치할 때 (Python 3.10 권장)
+#   py -3.10 -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+numpy==1.26.4
+scipy==1.15.2
+pandas==2.3.3
+matplotlib>=3.10,<3.11
+pillow
+pyyaml
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+protobuf==4.25.3
+pytubefix==11.3.0
+tqdm==4.67.1
+imageio==2.38.0
+imageio-ffmpeg==0.8.1
+viser==1.1.1

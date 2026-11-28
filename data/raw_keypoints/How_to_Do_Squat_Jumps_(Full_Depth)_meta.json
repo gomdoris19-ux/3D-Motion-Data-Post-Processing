@@ -1,0 +1,18 @@
+{
+  "video_path": "data\\raw_videos\\How_to_Do_Squat_Jumps_(Full_Depth).mp4",
+  "fps": 29.97002997002997,
+  "width": 1080,
+  "height": 1920,
+  "n_frames": 342,
+  "n_frames_reported": 342,
+  "n_detected": 342,
+  "n_missing": 0,
+  "duration_s": 11.4114,
+  "url": "https://youtube.com/shorts/uLu-_zD6gD0",
+  "stream": {
+    "itag": 137,
+    "resolution": "1080p",
+    "fps": 30,
+    "progressive": false
+  }
+}

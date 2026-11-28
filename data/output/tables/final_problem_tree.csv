@@ -1,0 +1,24 @@
+﻿ID,Hypothesis / problem,Verdict,Evidence (numbers),Action
+H1,Jump disappears (raw & provided),CONFIRMED,"apex pelvis rise: 2D 0.47 m, raw 0, provided 0.03 m; feet at 0 in 100% airborne frames",fixed by H7 (jump recovery)
+H2,Reference-foot switch makes body jump,REJECTED,0 switches (L toe always lower); new issue: R foot floats 6.2 cm,→ H9
+H3,Clamp distorts heels,REJECTED,"clamped 0.6% of frames, ≤ 0.27 cm",no action
+H4,Ground correction spreads foot jitter,CONFIRMED,quiet head jitter ×1.9–×5.0 (noise only ×1.9–2.4),→ H8
+H5,Missing detections compress time,REJECTED,0 / 342 frames missing,no action
+H6,Playback speed wrong (fps = 60),CONFIRMED,video 29.97 fps → played 2× fast,ADOPTED: read fps from meta
+H7,Add vertical offset in airborne frames,FIX WORKS,"airborne foot RMSE 0.30 → 0.02 m, ground unchanged",ADOPTED: ballistic parabola
+H8,Low-pass foot_y only,PARTLY,head jitter ×2.08 → ×1.64 (goal ×1.2 not met: head/toe noise independent),"ADOPTED: SG o3 w7, floor-safe"
+H9,Change ground reference (R foot float),CAUSE FOUND,foot-plane 'tilt' 12.3° is not the camera (background −0.8°): BlazePose L/R foot bias,NOT ADOPTED
+H10,Bone-length constraint (L upper arm),REJECTED,CV 28% = foreshortening (vis 0.93); z-only fix (H10″) fails: world x-y ≠ 2D (unreachable 37–72%),→ H18 (future)
+H11,Landing label 1–2 frames early,REJECTED,contact onset (2D hip accel) = label −0.36 fr; T +1 frame by interpolation,ADOPTED: interpolated t0/t1
+H12,Why g = 9.81 won in E2,RESOLVED,start-point offset + short T compensated; skeleton-scale cause rejected,ADOPTED: g = 8.16
+H13,Landing net Δv half of 2D,FUTURE,0.67 vs 1.43 m/s in all 8 configs,future work
+H14,Blend start point target→2D,FUTURE,2D start: foot RMSE 0.014 but 5.3 cm jump at takeoff,future work
+H15,z-smoothing before floor leveling,PARTLY,"jitter ×2.02 → ×1.57, but bones +1.8% and full leveling tilts standing trunk 15.6°",NOT ADOPTED
+H16,E5 looks worse only due to eval axis,REJECTED,camera roll -0.84°: corrected axis changes metrics ≤ 1.4 mm; E5 still worse on 3/4,E4 kept
+H17,2-bone IK to plant the right foot,REJECTED,near-straight legs: ≤5° knee change fixes only 18% of frames; uncapped up to 43°,NOT ADOPTED
+H18,Arm fix with 2D-consistent x-y,FUTURE,2D arms equal (146 px) but world-xy scale L 0.123 vs R 0.179 m/100px,future work
+H19,E5 roll 7.27° = camera roll,REJECTED,"background verticals -0.84° (4 structures −0.9…+1.0°), horizontals 0.0°, VP pitch ≈3°",FINAL = E4
+H20,R foot lifts 2–9 cm in squat,UNDETERMINED,2D foot on floor; ρ(z)=0.46 < 0.5 rule; exploratory ρ(knee flexion)=0.52,future work
+H22,"Temporal smoothing of the pose (all frames, E7)",PARTLY,"4/64 configs pass; best BW 8 Hz (position): jitter −41%, but apex 0.38 cm lower, air foot +1.3 mm, bones 0.9%",NOT ADOPTED (E4 kept)
+H22′,Smooth ground frames only (E8),CAUSE CONFIRMED,"apex & air foot back to E4, jitter −51%; 11 configs tie, rule undetermined → user chose k5 r5 after seeing results","ADOPTED (user, post-hoc): BW 6 Hz k5 r5"
+H23,Arms cross (X) with hands clasped (E9),FIX WORKS,"wrist crossing 22.8% → 0.3%, wrist x,y and bone lengths unchanged; elbows move (angle Δ median 14°); variant (c) metric 1 circular",ADOPTED: E9 (c)

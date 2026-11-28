@@ -1,0 +1,7 @@
+{
+  "FINAL": "E9+E8",
+  "pipeline": "E9 (c) arm depth fix (hands together) → E8 ground-only pose smoothing (Butterworth 6 Hz, position, k5 r5) → refine_sequence (E4 settings)",
+  "source": "user decision after E9 (= E9 P-B). E8 tie (11 configs) resolved by user after seeing results: k5 r5 (changes the raw pose least)",
+  "arm_depth_fix": "E9 (c)",
+  "pose_smoothing": "BW 6 Hz k5 r5 (position)"
+}

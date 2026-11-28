@@ -1,0 +1,18 @@
+{
+  "video_path": "data\\raw_videos\\test\\Jump_Squats.mp4",
+  "fps": 29.416,
+  "width": 1080,
+  "height": 1920,
+  "n_frames": 585,
+  "n_frames_reported": 585,
+  "n_detected": 585,
+  "n_missing": 0,
+  "duration_s": 19.88713625237966,
+  "url": "https://www.youtube.com/shorts/K7d3OSJ6bqU",
+  "stream": {
+    "itag": 699,
+    "resolution": "1080p",
+    "fps": 29,
+    "progressive": false
+  }
+}
