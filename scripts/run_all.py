@@ -72,7 +72,7 @@ def run_provided():
     """제공 코드(p1_2_post_processing.main)와 같은 저장. 마지막 viser 재생은 하지 않는다."""
     import numpy as np
     from scripts.p1_2_post_processing import load_raw_keypoints, create_height_corrected_target, export_unity_csv
-    paths = sorted(glob.glob(os.path.join(RAW_KP, "*.npz")))
+    paths = sorted(glob.glob(os.path.join(glob.escape(RAW_KP), "*.npz")))  # 폴더 이름에 [ ]가 있어도 동작하도록
     if not paths:
         sys.exit("data/raw_keypoints/*.npz 가 없습니다. --extract 로 추출부터 실행하세요.")
     print("\n=== [제공 후처리] raw / target ===")
